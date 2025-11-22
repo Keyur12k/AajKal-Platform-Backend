@@ -10,6 +10,9 @@ use App\Http\Controllers\EventController;
 use App\Http\Controllers\ProductController;
 
 Route::post('/login', [AuthController::class, 'login']);
+Route::post('password/forgot', [AuthController::class, 'sendResetLink']);
+Route::post('password/reset', [AuthController::class, 'resetPassword']);
+
 Route::post('/register-user', [AuthController::class, 'storeUser']);
 Route::get('/category-list', [CategoryController::class, 'getCategories']);
 
